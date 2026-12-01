@@ -4,7 +4,7 @@ Running list of ideas, planned work, and known limitations for the
 GroupDocs.Signature MCP server. Grouped by topic. Terse on purpose — each line is
 a ticket, not an essay. `[ ]` = open, `[x]` = shipped (kept for context).
 
-**Current surface (26.9.0):** `sign`, `verify`, `search_text_signatures`, `search_qr_codes`,
+**Current surface (26.12.0):** `sign`, `verify`, `search_text_signatures`, `search_qr_codes`,
 `search_barcodes`, `search_digital_signatures`, `search_image_signatures`, `get_document_info`.
 
 > **This product's work is tracked in Redmine.** Epic
@@ -109,8 +109,10 @@ The audit's validation round showed this repo's suites cannot see these defects:
 
 - [ ] **The suite has no digital-signing test at all** — which is why SIG-MCP-2 (expired certs)
       shipped. **P1**
-- [ ] `verify` tests assert JSON **shape only, not meaning** — they observed the broken
+- [x] `verify` tests assert JSON **shape only, not meaning** — they observed the broken
       `isValid:false / succeeded:0 / failed:0` output live and passed. Assert semantics. **P1**
+      *Done in the Tests repo for 26.12.0: `found` / `isValid: null` on an unsigned PDF, `isValid: true` and no
+      certificate warnings for a fresh digital signature, per-document results for a signed ZIP.*
 - [ ] No unicode payload appears in any test — SIG-MCP-8's corruption is invisible. Add mixed
       CJK + U+2014/U+2714 round-trip fixtures. **P1**
 - [ ] Tighten the error oracles: they accept `IsError || contains(...)`, so they **pass on the

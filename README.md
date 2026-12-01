@@ -38,7 +38,7 @@ Pulls the latest stable release on every invocation. To pin to a specific
 version (recommended for shared configs and CI), append `@<version>`:
 
 ```bash
-dnx GroupDocs.Signature.Mcp@26.9.0 --yes
+dnx GroupDocs.Signature.Mcp@26.12.0 --yes
 ```
 
 **Or install as a global dotnet tool:**
@@ -79,7 +79,7 @@ the tool response. The simplest zero-setup option on Linux/macOS is the
 | Tool | Description |
 |---|---|
 | `Sign` | Sign a document with a text, QR code, barcode, or digital certificate signature; saves the signed file as `<name>_signed.<ext>` |
-| `Verify` | Verify signatures in a document (text, QR code, barcode, digital, or all) and return a validity report |
+| `Verify` | Check the signatures in a document (text, QR code, barcode, digital, or all); returns `found`, `signatures[]` (each with its `type`, and `document` inside an archive), `isValid` (null when there is no digital signature) and `certificateWarnings` as JSON |
 | `SearchTextSignatures` | Find embedded text signatures (stamps, labels, native text annotations) with optional substring filter |
 | `SearchBarcodes` | Find barcode signatures (Code39, Code128, EAN, etc.) with optional decoded-text filter and optional inline image |
 | `SearchQrCodes` | Find QR code signatures with optional decoded-text filter and optional inline image |
@@ -179,7 +179,7 @@ To lift the limits with a license file:
 ```
 
 > To pin to a specific version, replace `"GroupDocs.Signature.Mcp"` with
-> `"GroupDocs.Signature.Mcp@26.9.0"` in `args`. Pinning is recommended for
+> `"GroupDocs.Signature.Mcp@26.12.0"` in `args`. Pinning is recommended for
 > shared / committed configs to avoid surprise upgrades.
 
 ## Usage with VS Code / GitHub Copilot
@@ -213,7 +213,7 @@ Alternatively, add manually to `.vscode/mcp.json`:
 ```
 
 > Same pinning rule as above — swap `"GroupDocs.Signature.Mcp"` for
-> `"GroupDocs.Signature.Mcp@26.9.0"` to lock to a specific release.
+> `"GroupDocs.Signature.Mcp@26.12.0"` to lock to a specific release.
 
 ## Usage with Docker Compose
 

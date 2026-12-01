@@ -4,7 +4,7 @@ MCP server for GroupDocs.Signature — sign, search, and verify document signatu
 
 ## Install
 
-- With dnx (.NET 10 SDK, no install step): `dnx GroupDocs.Signature.Mcp@26.9.0 --yes`
+- With dnx (.NET 10 SDK, no install step): `dnx GroupDocs.Signature.Mcp@26.12.0 --yes`
 - As a global dotnet tool: `dotnet tool install -g GroupDocs.Signature.Mcp` then run `groupdocs-signature-mcp`
 - As a Docker container: `docker run --rm -i -v $(pwd)/documents:/data ghcr.io/groupdocs-signature/signature-net-mcp:latest`
 - Native prerequisite for native (dnx / global tool) runs on Linux and macOS: install libgdiplus and MS core fonts — `sudo apt-get install -y libgdiplus libfontconfig1 ttf-mscorefonts-installer` on Linux, `brew install mono-libgdiplus` on macOS. Not needed on Windows (GDI+ built in) or in Docker (bundled in the image).
@@ -12,7 +12,7 @@ MCP server for GroupDocs.Signature — sign, search, and verify document signatu
 ## MCP tools
 
 - Sign — sign a document with a text, QR code, barcode, or digital certificate signature; saves the signed file as `<name>_signed.<ext>`
-- Verify — verify signatures (text / QR / barcode / digital / all) and return validity report as JSON
+- Verify — check signatures (text / QR / barcode / digital / all); returns `found`, `signatures[]` (each with its `type`, and `document` inside an archive), `isValid` (null when there is no digital signature) and `certificateWarnings` as JSON
 - SearchTextSignatures — find embedded text signatures with optional substring filter
 - SearchBarcodes — find barcode signatures (Code39, Code128, EAN, etc.) with optional decoded-text filter; can return inline barcode images
 - SearchQrCodes — find QR code signatures with optional decoded-text filter; can return inline QR images

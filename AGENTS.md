@@ -13,7 +13,7 @@ Published to NuGet as `GroupDocs.Signature.Mcp` with the `McpServer` package typ
 | Tool | Description |
 |---|---|
 | `Sign` | Signs a document (text / QR code / barcode / digital certificate); saves the signed file as `<name>_signed.<ext>` |
-| `Verify` | Verifies signatures (text / QR / barcode / digital / all) and returns a validity report as JSON |
+| `Verify` | Checks signatures (text / QR / barcode / digital / all) with `Search<T>`; returns `found`, `signatures[]` (each with its `type`, and `document` inside an archive), `isValid` (null when there is no digital signature) and `certificateWarnings` as JSON |
 | `SearchTextSignatures` | Finds embedded text signatures with optional substring filter |
 | `SearchBarcodes` | Finds barcode signatures with optional decoded-text filter; can return inline barcode images |
 | `SearchQrCodes` | Finds QR code signatures with optional decoded-text filter; can return inline QR images |
