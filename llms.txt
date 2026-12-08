@@ -4,10 +4,10 @@ MCP server for GroupDocs.Signature — sign, search, and verify document signatu
 
 ## Install
 
-- With dnx (.NET 10 SDK, no install step): `dnx GroupDocs.Signature.Mcp@26.12.0 --yes`
+- With dnx (.NET 10 SDK, no install step): `dnx GroupDocs.Signature.Mcp@26.12.1 --yes`
 - As a global dotnet tool: `dotnet tool install -g GroupDocs.Signature.Mcp` then run `groupdocs-signature-mcp`
 - As a Docker container: `docker run --rm -i -v $(pwd)/documents:/data ghcr.io/groupdocs-signature/signature-net-mcp:latest`
-- Native prerequisite for native (dnx / global tool) runs on Linux and macOS: install libgdiplus and MS core fonts — `sudo apt-get install -y libgdiplus libfontconfig1 ttf-mscorefonts-installer` on Linux, `brew install mono-libgdiplus` on macOS. Not needed on Windows (GDI+ built in) or in Docker (bundled in the image).
+- Native prerequisite for native (dnx / global tool) runs on Linux: install fontconfig and fonts - `sudo apt-get install -y fontconfig ttf-mscorefonts-installer`. libgdiplus is not needed since 26.12.1 (engine 26.12). Nothing to install on Windows, on macOS for Latin text, or in Docker (fonts bundled in the image).
 
 ## MCP tools
 

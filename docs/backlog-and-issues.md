@@ -97,9 +97,8 @@ data-integrity hazards.**
 - **Capability gaps** (library features with no MCP surface, unscheduled): appearance/page
   parameters on `sign`; the `image` sign type; `generate_preview`; `delete_signatures`; metadata
   sign/search; `encodeType` for barcode/QR (currently hardcoded Code128/QR), output `fileName`,
-  atomic multi-signature. Items 1–3 sit on the rendering path and are **blocked on the
-  System.Drawing analysis and replacement decision** — designing those APIs first risks committing
-  to types (`Color`, `Font`, sizing) the replacement will change.
+  atomic multi-signature. Items 1–3 sit on the rendering path; they were blocked on the
+  System.Drawing replacement, which engine 26.12 (MCP 26.12.1) completed by drawing with SkiaSharp.
 
 ---
 
@@ -139,7 +138,8 @@ The audit's validation round showed this repo's suites cannot see these defects:
 
 - [ ] Metered licensing (`GROUPDOCS_METERED_PUBLIC_KEY` / `_PRIVATE_KEY`) via
       `GroupDocs.Mcp.Core`, plus the `get_license_status` tool. **P1**
-- [ ] System.Drawing replacement decision — blocks the three rendering-path capability gaps. **P1**
+- [x] System.Drawing replacement decision: done in engine 26.12 (MCP 26.12.1), which draws with SkiaSharp.
+      Unblocks the three rendering-path capability gaps.
 - [ ] HTTP/SSE transport for shared/team deploys (stdio stays default). **P2**
 
 ---

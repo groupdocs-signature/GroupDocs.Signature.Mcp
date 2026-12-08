@@ -9,17 +9,12 @@ RUN dotnet publish src/GroupDocs.Signature.Mcp/GroupDocs.Signature.Mcp.csproj \
 
 FROM base AS final
 
-# Native graphics deps GroupDocs.Signature needs on Linux. The engine rasterizes
-# signature glyphs (text, QR codes, barcodes, certificate annotations) onto
-# document pages via System.Drawing.Common — that path P/Invokes libgdiplus
-# (the GDI+ implementation) and uses libfontconfig1 to discover fonts. Without
-# both, sign/render paths throw PlatformNotSupportedException on Linux. Because
-# the engine RENDERS text glyphs (visible signature text, certificate names,
-# etc.), Microsoft core fonts (Arial / Times New Roman) must also be installed —
-# ttf-mscorefonts-installer ships them, with debconf-set-selections to auto-accept
-# the EULA and fc-cache to refresh the font cache so freshly-installed faces are
-# discoverable. Pair this with <RuntimeHostConfigurationOption Include=
-# "System.Drawing.EnableUnixSupport" Value="true" /> in the csproj.
+# Fonts GroupDocs.Signature needs on Linux. Since engine 26.12 the engine draws
+# signatures with its own graphics library, so libgdiplus is no longer needed.
+# It still draws text with the fonts installed on the machine; fontconfig lists
+# them and provides fc-cache (it came with libgdiplus before). ttf-mscorefonts-installer ships Arial / Times New
+# Roman; debconf-set-selections accepts the EULA and fc-cache refreshes the font
+# cache. Without fonts, signing fails with "Font ... was not found".
 # fonts-noto-cjk adds Chinese, Japanese and Korean coverage, which the Microsoft core fonts do not have.
 # Without it, signing CJK text fails outright. Note this is only half of what CJK needs: the engine looks
 # up fonts by family name and does not consult fontconfig, so it cannot find a Debian font under a Windows
@@ -31,7 +26,7 @@ USER root
 RUN apt-get update \
  && echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections \
  && apt-get install -y --no-install-recommends \
-      libgdiplus libfontconfig1 ttf-mscorefonts-installer fonts-noto-cjk \
+      fontconfig ttf-mscorefonts-installer fonts-noto-cjk \
  && fc-cache -f -v > /dev/null \
  && rm -rf /var/lib/apt/lists/*
 

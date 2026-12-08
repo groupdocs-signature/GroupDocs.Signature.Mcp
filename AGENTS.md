@@ -100,7 +100,7 @@ The following cross-product pitfalls were addressed at clone time and are alread
 
 ## Native-deps note
 
-On Linux, `System.Drawing.Common` (used by the engine to render text / QR / barcode signature glyphs onto document pages) requires `libgdiplus` + `libfontconfig1`. Because the engine rasterizes text glyphs, `ttf-mscorefonts-installer` is also installed (with the debconf EULA accept + `fc-cache`) so Arial / Times New Roman etc. are discoverable. The `System.Drawing.EnableUnixSupport` runtime host config option is set in the csproj. `SkiaSharp.NativeAssets.Linux.NoDependencies` is intentionally NOT pinned — neither the framework subproject nor the upstream engine declares a direct SkiaSharp need at clone time.
+Since engine 26.12 (MCP 26.12.1) the engine does not use `System.Drawing.Common` on .NET 10: it draws with SkiaSharp, whose native assets for Linux, macOS and Windows come with the engine package. `libgdiplus` and the `System.Drawing.EnableUnixSupport` switch are not needed and were removed. Linux still needs `fontconfig` and fonts: the engine draws text with installed fonts, so the Docker image installs `fontconfig` (it provides `fc-cache`; it came with `libgdiplus` before), `ttf-mscorefonts-installer` (with the debconf EULA accept + `fc-cache`) and `fonts-noto-cjk`.
 
 ## House rules
 

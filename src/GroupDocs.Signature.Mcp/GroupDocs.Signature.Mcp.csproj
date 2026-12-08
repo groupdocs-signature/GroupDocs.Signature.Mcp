@@ -74,12 +74,4 @@
     <PackageReference Include="System.Security.Cryptography.Xml" Version="$(SystemSecurityCryptographyXml)" />
   </ItemGroup>
 
-  <ItemGroup>
-    <!-- GroupDocs.Signature renders signature glyphs (text, QR code, barcode) onto
-         document pages via System.Drawing.Common. On non-Windows that throws
-         PlatformNotSupportedException unless this flag is set. Pair with libgdiplus
-         + libfontconfig1 + ttf-mscorefonts-installer in docker/Dockerfile. -->
-    <RuntimeHostConfigurationOption Include="System.Drawing.EnableUnixSupport" Value="true" />
-  </ItemGroup>
-
 </Project>

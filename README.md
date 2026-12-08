@@ -38,7 +38,7 @@ Pulls the latest stable release on every invocation. To pin to a specific
 version (recommended for shared configs and CI), append `@<version>`:
 
 ```bash
-dnx GroupDocs.Signature.Mcp@26.12.0 --yes
+dnx GroupDocs.Signature.Mcp@26.12.1 --yes
 ```
 
 **Or install as a global dotnet tool:**
@@ -58,21 +58,21 @@ docker run --rm -i \
 
 ## Native prerequisites
 
-The underlying GroupDocs engine renders signature glyphs (text, QR codes,
-barcodes) onto document pages via `System.Drawing` (GDI+). When you run the
-server **natively** (via `dnx` or the global dotnet tool) on Linux or macOS,
-install the native `libgdiplus` library and a fonts package first:
+The engine draws signature text, QR codes and barcodes with the fonts installed
+on the machine. Since 26.12.1 (engine 26.12) it no longer needs `libgdiplus`.
+When you run the server **natively** (via `dnx` or the global dotnet tool) on
+Linux, install fontconfig and fonts first:
 
 | Platform | Setup |
 |---|---|
-| Windows | Nothing — GDI+ is built into the OS. |
-| Linux | `sudo apt-get install -y libgdiplus libfontconfig1 ttf-mscorefonts-installer` |
-| macOS | `brew install mono-libgdiplus` |
-| Docker | Nothing — the image already bundles libgdiplus, libfontconfig1, and ttf-mscorefonts-installer. |
+| Windows | Nothing. |
+| Linux | `sudo apt-get install -y fontconfig ttf-mscorefonts-installer` |
+| macOS | Nothing for Latin text; the system fonts are used. |
+| Docker | Nothing. The image bundles fontconfig, ttf-mscorefonts-installer and fonts-noto-cjk. |
 
-Skipping this on Linux/macOS surfaces as `DllNotFoundException: libgdiplus` in
-the tool response. The simplest zero-setup option on Linux/macOS is the
-**Docker image**.
+Without fonts, signing fails with `Font ... was not found` in the tool
+response. For Chinese, Japanese or Korean text, install a CJK font (for example
+`fonts-noto-cjk`) and name it in the `sign` tool's `font` parameter.
 
 ## Available MCP Tools
 
@@ -179,7 +179,7 @@ To lift the limits with a license file:
 ```
 
 > To pin to a specific version, replace `"GroupDocs.Signature.Mcp"` with
-> `"GroupDocs.Signature.Mcp@26.12.0"` in `args`. Pinning is recommended for
+> `"GroupDocs.Signature.Mcp@26.12.1"` in `args`. Pinning is recommended for
 > shared / committed configs to avoid surprise upgrades.
 
 ## Usage with VS Code / GitHub Copilot
@@ -213,7 +213,7 @@ Alternatively, add manually to `.vscode/mcp.json`:
 ```
 
 > Same pinning rule as above — swap `"GroupDocs.Signature.Mcp"` for
-> `"GroupDocs.Signature.Mcp@26.12.0"` to lock to a specific release.
+> `"GroupDocs.Signature.Mcp@26.12.1"` to lock to a specific release.
 
 ## Usage with Docker Compose
 
