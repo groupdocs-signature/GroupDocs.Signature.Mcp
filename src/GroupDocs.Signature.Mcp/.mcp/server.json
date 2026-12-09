@@ -1,6 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "description": "MCP server for GroupDocs.Signature — sign, search and verify document signatures via AI agents.",
+  "title": "GroupDocs.Signature MCP Server",
+  "websiteUrl": "https://products.groupdocs.com/signature/mcp/",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/groupdocs-signature/GroupDocs.Signature.Mcp/master/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "128x128"
+      ]
+    }
+  ],
   "name": "io.github.groupdocs-signature/groupdocs-signature-mcp",
   "version": "26.12.1",
   "packages": [

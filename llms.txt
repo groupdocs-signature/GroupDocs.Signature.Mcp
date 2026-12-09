@@ -36,6 +36,8 @@ The MCP server is MIT; the underlying GroupDocs.Signature engine requires a lice
 
 ## Key links
 
+- Product page: https://products.groupdocs.com/signature/mcp/
+- Documentation: https://docs.groupdocs.com/signature/mcp/ (Markdown: https://docs.groupdocs.com/signature/mcp.md)
 - NuGet: https://www.nuget.org/packages/GroupDocs.Signature.Mcp
 - Repository: https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp
 - Docker: ghcr.io/groupdocs-signature/signature-net-mcp and docker.io/groupdocs/signature-net-mcp
