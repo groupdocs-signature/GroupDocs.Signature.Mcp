@@ -12,7 +12,7 @@
 
   <PropertyGroup Label="Package information">
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp</PackageProjectUrl>
+    <PackageProjectUrl>https://products.groupdocs.com/signature/mcp/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <Authors>GroupDocs Contributors</Authors>

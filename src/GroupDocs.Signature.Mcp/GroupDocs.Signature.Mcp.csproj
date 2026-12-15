@@ -40,6 +40,40 @@
       Condition="@(_NativeRuntimePdbs->Count()) > 0" />
   </Target>
 
+  <!-- Keep the packed tools/ layout under NuGet.org's 250 MB hard limit (HTTP 413 otherwise).
+       The TFM-split engine (net10.0) pulls GroupDocs.CrossPlatform.NativeAssets and the SkiaSharp 4
+       native set for ~20 RIDs. Drop the RID folders agents do not run on (musl, Android bionic,
+       loongarch, riscv, 32-bit Linux and Windows) and the 32-bit Windows Slides native. The iOS / Android bundles of ONNX Runtime too (never loaded by a desktop or server process).
+       Kept: win (+x64/arm64), linux (+x64/arm64, glibc), osx (+x64/arm64). Same pattern as
+       GroupDocs.Metadata.Mcp 26.11. -->
+  <Target Name="StripExoticRuntimeRids" AfterTargets="StripNativeRuntimePdbs">
+    <ItemGroup>
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\linux-musl-arm" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\linux-musl-arm64" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\linux-musl-loongarch64" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\linux-musl-riscv64" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\linux-musl-x64" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\linux-bionic-arm64" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\linux-bionic-x64" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\linux-loongarch64" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\linux-riscv64" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\linux-arm" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\linux-x86" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\win-x86" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\ios" />
+      <_ExoticRidDirs Include="$(PublishDir)runtimes\android" />
+      <_ExoticRidFiles Include="$(PublishDir)runtimes\win\native\aspose.slides.drawing.capi_vc14x86.dll" />
+      <!-- ONNX Runtime natives exist only for the engine's opt-in OCR image comparison (CompareOptions.Ocr),
+           which this server never enables; Aspose.OCR.dll itself stays, so nothing fails to load. -->
+      <_ExoticRidFiles Include="$(PublishDir)runtimes\*\native\*onnxruntime*" />
+    </ItemGroup>
+    <RemoveDir Directories="@(_ExoticRidDirs)" Condition="Exists('%(_ExoticRidDirs.Identity)')" />
+    <Delete Files="@(_ExoticRidFiles)" />
+    <Message
+      Text="StripExoticRuntimeRids: dropped exotic RID folders and the 32-bit Windows Slides native so the nupkg stays under NuGet.org's 250 MB limit."
+      Importance="high" />
+  </Target>
+
   <ItemGroup>
     <None Include="..\..\assets\icon.png" Pack="true" Visible="false" PackagePath="images\icon.png" />
     <None Include="..\..\README.md" Pack="true" PackagePath="/" />

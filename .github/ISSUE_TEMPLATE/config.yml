@@ -4,5 +4,8 @@ contact_links:
     url: https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp/security/advisories/new
     about: Please report vulnerabilities privately — not as public issues. See SECURITY.md.
   - name: GroupDocs support forum
-    url: https://forum.groupdocs.com/
+    url: https://forum.groupdocs.com/c/signature/
     about: Questions about the underlying GroupDocs.Signature engine, licensing, or purchases.
+  - name: Documentation
+    url: https://docs.groupdocs.com/signature/mcp/
+    about: Install guides, the tools reference, use cases and troubleshooting.

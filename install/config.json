@@ -8,6 +8,8 @@
   "ghcrImage": "ghcr.io/groupdocs-signature/signature-net-mcp",
   "dockerHubImage": "groupdocs/signature-net-mcp",
   "testsRepo": "groupdocs-signature/GroupDocs.Signature.Mcp.Tests",
+  "sourceUrl": "https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp",
+  "defaultBranch": "master",
   "command": "dnx",
   "args": ["GroupDocs.Signature.Mcp", "--yes"],
   "env": {
